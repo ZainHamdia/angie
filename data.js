@@ -195,45 +195,22 @@ window.ANGIE_SITE_DATA = {
     ],
     playbookNote:
       "Every full-day experience is tailored to diagnostic findings and facilitated in person by Angie and Brian. The team receives a living THRIVE3 Performance Playbook with agreements, actions, owners and measures of progress.",
-    investmentHeading: "FOUNDING PILOT INVESTMENT",
-    investments: [
-      {
-        label: "Founding pilot · December–March (three teams only)",
-        price: "(PRICE NEEDED)"
-      },
-      {
-        label: "Optional ongoing partnership · April onward",
-        price: "(PRICE NEEDED)"
-      },
-      {
-        label: "Expected future intensive price",
-        price: "(PRICE NEEDED)"
-      },
-      {
-        label: "Expected future ongoing partnership price",
-        price: "(PRICE NEEDED)"
-      }
-    ],
-    investmentFootnote:
-      "Travel expenses, if applicable, are additional. Pilot teams help shape the program through feedback.",
-    investmentClosing:
-      "15 competencies. Three focused priorities. Continuous improvement.",
     peopleSubheading: "THE PEOPLE BEHIND THE PARTNERSHIP",
     peopleHeadline: "Complementary expertise. One integrated approach.",
     partners: [
-      {
-        name: "Angie Latif",
-        role: "Wealth Management Practice & Team Development",
-        photo: "assets/angie-latif.jpg",
-        bio:
-          "Angie is a wealth management and business leader with more than 20 years of experience working with advisory professionals and complex organizations. Her background includes Rockefeller Capital Management and Merrill Lynch, where she has been recognized for strategic vision, cross-functional collaboration and the ability to turn priorities into action. She brings an insider’s understanding of the challenges facing advisory practices, from leadership alignment and team structure to client experience and sustainable growth. Through THRIVE3, Angie helps teams translate business strategy into clear operating practices and stronger day-to-day execution."
-      },
       {
         name: "Brian Levenson",
         role: "Founder, Strong Skills | Executive & Mental Performance Coach",
         photo: "assets/brian-levenson.jpg",
         bio:
           "Brian is the founder of Strong Skills, an executive coaching and consulting firm, and author of Shift Your Mind. He has worked with CEOs, professional athletes, and leaders across the NBA, NHL, MLS and Division I athletics, as well as organizations including the Federal Reserve, Department of Homeland Security, Hilton, Disney, Amazon and YPO. He created the Self-Belief Inventory, co-founded the Intersection Retreat and hosted nearly 400 conversations with high performers on the Intentional Performers podcast. Drawing on his background in sport psychology and leadership development, Brian helps teams strengthen trust, accountability, habits and performance under pressure."
+      },
+      {
+        name: "Angie Latif",
+        role: "Founder, 2PM Suite™ | Leadership and Organizational Performance Coach",
+        photo: "assets/angie-latif.jpg",
+        bio:
+          "Angie is a wealth management and business leader with more than 20 years of experience working with advisory professionals and complex organizations. Her background includes Rockefeller Capital Management and Merrill Lynch, where she has been recognized for strategic vision, cross-functional collaboration and the ability to turn priorities into action. She brings an insider’s understanding of the challenges facing advisory practices, from leadership alignment and team structure to client experience and sustainable growth. Through THRIVE3, Angie helps teams translate business strategy into clear operating practices and stronger day-to-day execution."
       }
     ],
     whyHeading: "WHY THRIVE3 WORKS",

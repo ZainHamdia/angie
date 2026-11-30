@@ -192,10 +192,10 @@
                 Writing &amp; Perspectives
               </span>
               <h1 class="display-title">
-                Writing on leadership, work, and <em>the human variable</em>.
+                Writing on leadership, work, and <em>human behavior</em>
               </h1>
               <p class="lead-copy">
-                I’m Angie Latif. With a background in journalism and reporting followed by a career in leadership and organizational development, I’ve always been fascinated by human behavior—what shapes our decisions, how we define success, and the seemingly ordinary moments that reveal something extraordinary about us.
+                With a background in journalism and reporting followed by a career in leadership and organizational development, I’ve always been fascinated by human behavior—what shapes our decisions, how we define success, and the seemingly ordinary moments that reveal something extraordinary about us.
               </p>
               <div class="hero-actions">
                 <a href="#writing" class="btn btn-primary" data-route="writing">
@@ -214,10 +214,6 @@
             <div class="hero-art-card">
               <div class="hero-art-frame">
                 <img src="assets/editorial-hero.svg" alt="Minimalist architectural and light editorial artwork in midnight indigo and soft mint" />
-              </div>
-              <div class="hero-art-caption">
-                <span>“Ideas worth sitting with, beyond the noise.”</span>
-                <span>Angielatif.com</span>
               </div>
             </div>
           </div>
@@ -314,7 +310,7 @@
         </section>
 
         <!-- Beyond the Page (Discreet, tasteful introduction to 2PM Suite™) -->
-        <section class="section-block" style="padding-bottom: 44px;">
+        <section class="section-block" style="padding-bottom: 76px;">
           <div class="container">
             <div class="beyond-band">
               <div>
@@ -328,9 +324,6 @@
                   <a href="#work-with-me" class="btn btn-mint" data-route="work-with-me">
                     ${escapeHtml(DATA.beyondThePage.cta)}
                     <span aria-hidden="true">&rarr;</span>
-                  </a>
-                  <a href="#thrive3" data-route="thrive3" style="color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent-mint); text-underline-offset: 4px;">
-                    Explore THRIVE3 Pilot &rarr;
                   </a>
                   <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" style="color: var(--accent-mint); font-size: 14px; font-weight: 600;">
                     Visit 2pmsuite.com &#8599;
@@ -362,38 +355,6 @@
                     <span>03 &middot; Drive Results</span>
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Reader Dispatch -->
-        <section class="section-block" style="padding-top: 24px;">
-          <div class="container">
-            <div class="dispatch-card">
-              <div>
-                <span class="eyebrow" style="margin-bottom: 10px;">
-                  <span class="eyebrow-dot" aria-hidden="true"></span>
-                  Occasional Notes
-                </span>
-                <h2 class="section-heading" style="margin-bottom: 10px;">New articles, quietly delivered.</h2>
-                <p style="margin: 0; font-size: 15px; color: var(--ink-body); max-width: 48ch;">
-                  No noise, no rigid publishing schedule—just thoughtful articles on leadership, work, and human behavior when something is genuinely worth sharing.
-                </p>
-              </div>
-              <div>
-                <form class="dispatch-form" id="dispatchForm" novalidate>
-                  <input
-                    type="email"
-                    class="input-field input-field--white"
-                    id="dispatchEmail"
-                    placeholder="you@example.com"
-                    aria-label="Email address"
-                    required
-                  />
-                  <button type="submit" class="btn btn-primary" style="white-space: nowrap;">Subscribe</button>
-                </form>
-                <div class="form-feedback" id="dispatchFeedback" role="status"></div>
               </div>
             </div>
           </div>
@@ -478,12 +439,7 @@
           </aside>
         </section>
 
-        ${renderSpeakingGallery(
-          "In the Room",
-          "Speaking, facilitation, and leadership conversations",
-          "Selected moments moderating executive panels, hosting fireside discussions, and speaking with wealth management leaders across the country.",
-          false
-        )}
+        ${"" /* Speaking engagements gallery hidden: renderSpeakingGallery(...) */}
       </div>
     `;
   }
@@ -781,25 +737,6 @@
             </div>
           </section>
 
-          <!-- Featured Partnership Callout: THRIVE3 -->
-          <section class="thrive-feature-strip">
-            <div style="max-width: 62ch;">
-              <span class="eyebrow" style="margin-bottom: 6px;">
-                <span class="eyebrow-dot" aria-hidden="true"></span>
-                Featured Partnership &middot; Founding Team Pilot
-              </span>
-              <h2 style="font-family: var(--font-serif); font-size: 1.55rem; font-weight: 500; margin: 4px 0 6px; color: var(--ink-primary);">
-                THRIVE3 — Angie Latif + Brian Levenson
-              </h2>
-              <p style="margin: 0; font-size: 14.5px; color: var(--ink-body);">
-                A performance partnership for wealth management advisory teams combining practice management, team development, and Strong Skills human-performance expertise. Limited to three advisory teams.
-              </p>
-            </div>
-            <a href="#thrive3" class="btn btn-primary" data-route="thrive3">
-              View THRIVE3 Program &rarr;
-            </a>
-          </section>
-
           <!-- Three Core Pillars & Nine Signature Programs -->
           <section style="padding-top: 56px;">
             <div class="section-header" style="margin-bottom: 24px;">
@@ -833,16 +770,8 @@
             </div>
           </section>
 
-          <!-- Executive Facilitation & Speaking Gallery -->
-          ${renderSpeakingGallery(
-            "Executive Facilitation",
-            "On stage and in the room with senior leaders",
-            "From moderating executive panels to leading main-stage sessions and fireside conversations with wealth management teams.",
-            true
-          )}
-
-          <!-- Our Approach -->
-          <section class="approach-strip">
+          <!-- Our Approach (All 2PM Suite™ content grouped together) -->
+          <section class="approach-strip" style="margin-bottom: 44px;">
             <span class="eyebrow">
               <span class="eyebrow-dot" aria-hidden="true"></span>
               How Vision Turns Into Action
@@ -861,6 +790,25 @@
                 .join("")}
             </div>
           </section>
+
+          <!-- Featured Partnership Callout: THRIVE3 (Placed below all 2PM Suite™ content) -->
+          <section class="thrive-feature-strip" style="margin-top: 0; margin-bottom: 84px;">
+            <div style="max-width: 62ch;">
+              <span class="eyebrow" style="margin-bottom: 6px;">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                Featured Partnership &middot; Founding Team Pilot
+              </span>
+              <h2 style="font-family: var(--font-serif); font-size: 1.55rem; font-weight: 500; margin: 4px 0 6px; color: var(--ink-primary);">
+                THRIVE3 — Angie Latif + Brian Levenson
+              </h2>
+              <p style="margin: 0; font-size: 14.5px; color: var(--ink-body);">
+                A performance partnership for wealth management advisory teams combining practice management, team development, and Strong Skills human-performance expertise. Limited to three advisory teams.
+              </p>
+            </div>
+            <a href="#thrive3" class="btn btn-primary" data-route="thrive3">
+              View THRIVE3 Program &rarr;
+            </a>
+          </section>
         </div>
       </div>
     `;
@@ -878,8 +826,6 @@
           <div style="padding-top: 40px;">
             <div class="breadcrumb" style="margin-bottom: 0;">
               <a href="#home" data-route="home">Home</a>
-              <span>/</span>
-              <a href="#work-with-me" data-route="work-with-me">Work With Me</a>
               <span>/</span>
               <span>THRIVE3</span>
             </div>
@@ -905,9 +851,6 @@
                   <a href="#connect/thrive3" class="btn btn-mint">
                     Inquire About the Founding Pilot &rarr;
                   </a>
-                  <a href="#work-with-me" class="btn btn-secondary" data-route="work-with-me" style="background: rgba(255,255,255,0.08); color: #FFFFFF; border-color: rgba(255,255,255,0.22);">
-                    Explore 2PM Suite™
-                  </a>
                 </div>
               </div>
 
@@ -926,10 +869,6 @@
                 <div class="thrive-meta-stat">
                   <span>Cohort Capacity</span>
                   <strong>3 Advisory Teams</strong>
-                </div>
-                <div class="thrive-meta-stat">
-                  <span>Pilot Investment</span>
-                  <strong>(PRICE NEEDED)</strong>
                 </div>
                 <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.72); padding-top: 4px;">
                   ${escapeHtml(t.limitedNote)}
@@ -994,55 +933,6 @@
               <div class="schedule-playbook-note">
                 <strong>Living THRIVE3 Performance Playbook:</strong> ${escapeHtml(t.playbookNote)}
               </div>
-            </div>
-          </section>
-
-          <!-- Founding Pilot Investment -->
-          <section class="section-block section-block--bordered">
-            <div class="investment-grid">
-              <div class="investment-card">
-                <span class="eyebrow">
-                  <span class="eyebrow-dot" aria-hidden="true"></span>
-                  ${escapeHtml(t.investmentHeading)}
-                </span>
-                <h2 class="section-heading" style="margin-top: 8px;">Pilot &amp; ongoing partnership structure</h2>
-
-                <div class="investment-list">
-                  ${t.investments
-                    .map(
-                      (item) => `
-                      <div class="investment-row">
-                        <span class="investment-label">${escapeHtml(item.label)}</span>
-                        <span class="price-placeholder-pill">${escapeHtml(item.price)}</span>
-                      </div>
-                    `
-                    )
-                    .join("")}
-                </div>
-
-                <p style="margin: 18px 0 0; font-size: 13.5px; color: var(--ink-muted);">
-                  ${escapeHtml(t.investmentFootnote)}
-                </p>
-              </div>
-
-              <aside class="mint-info-panel">
-                <h3>${escapeHtml(t.investmentClosing)}</h3>
-                <div class="mint-info-item">
-                  <h4>Tailored to your diagnostic</h4>
-                  <p>Every full-day, in-person experience is designed directly from your team’s confidential 15-competency assessment and leadership strategic review.</p>
-                </div>
-                <div class="mint-info-item">
-                  <h4>Facilitated together in person</h4>
-                  <p>Both Angie Latif and Brian Levenson facilitate every in-person session and co-lead optional monthly Sustain Zoom calls.</p>
-                </div>
-                <div class="mint-info-item">
-                  <h4>Founding Team Pilot</h4>
-                  <p>Limited to three advisory teams who also help shape the evolving program through direct feedback.</p>
-                </div>
-                <a href="#connect/thrive3" class="btn btn-primary" style="margin-top: 4px;">
-                  Request Pilot Details &rarr;
-                </a>
-              </aside>
             </div>
           </section>
 
@@ -1139,10 +1029,10 @@
                 <label class="form-label" for="contactTopic">What brings you here?</label>
                 <select id="contactTopic" class="input-field">
                   <option value="A reflection on something I read">A reflection on something I read</option>
-                  <option value="THRIVE3 Founding Team Pilot" ${isThrivePreset ? "selected" : ""}>THRIVE3 Founding Team Pilot (Angie Latif + Brian Levenson)</option>
-                  <option value="Speaking, facilitation, or podcast">Speaking, facilitation, or podcast</option>
                   <option value="Leadership or team work (2PM Suite™)">Leadership or team work (2PM Suite™)</option>
+                  <option value="Speaking, facilitation, or podcast">Speaking, facilitation, or podcast</option>
                   <option value="Writing or editorial collaboration">Writing or editorial collaboration</option>
+                  <option value="THRIVE3 Founding Team Pilot" ${isThrivePreset ? "selected" : ""}>THRIVE3 Founding Team Pilot (Angie Latif + Brian Levenson)</option>
                   <option value="Something else">Something else</option>
                 </select>
               </div>
@@ -1169,11 +1059,6 @@
             </div>
 
             <div class="mint-info-item">
-              <h4>THRIVE3 Founding Team Pilot</h4>
-              <p>Interested in our 90-day performance partnership for wealth management advisory teams with Brian Levenson? Explore <a href="#thrive3" data-route="thrive3" class="inline-editorial-link">THRIVE3</a> or send a note here.</p>
-            </div>
-
-            <div class="mint-info-item">
               <h4>Executive advisory &amp; teams</h4>
               <p>Looking for leadership alignment, team architecture, or facilitation? Visit <a href="#work-with-me" data-route="work-with-me" class="inline-editorial-link">Work With Me / 2PM Suite™</a> or head directly to <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="inline-editorial-link">2pmsuite.com &#8599;</a>.</p>
             </div>
@@ -1181,6 +1066,11 @@
             <div class="mint-info-item">
               <h4>Speaking &amp; writing</h4>
               <p>Available for keynotes, fireside conversations, executive roundtables, and guest editorial contributions.</p>
+            </div>
+
+            <div class="mint-info-item">
+              <h4>THRIVE3 Founding Team Pilot</h4>
+              <p>Interested in our 90-day performance partnership for wealth management advisory teams with Brian Levenson? Explore <a href="#thrive3" data-route="thrive3" class="inline-editorial-link">THRIVE3</a> or send a note here.</p>
             </div>
           </aside>
         </section>
@@ -1232,34 +1122,17 @@
       });
     });
 
-    // Home dispatch newsletter form
-    const dispatchForm = document.getElementById("dispatchForm");
-    if (dispatchForm) {
-      dispatchForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const emailInput = document.getElementById("dispatchEmail");
-        const feedback = document.getElementById("dispatchFeedback");
-        const val = (emailInput.value || "").trim();
-        if (!val || !val.includes("@") || !val.includes(".")) {
-          feedback.style.color = "#A33B4A";
-          feedback.textContent = "Please enter a valid email address.";
-          return;
-        }
-        feedback.style.color = "var(--accent-teal)";
-        feedback.textContent = "Thank you—you’re on the list for new articles from Angielatif.com.";
-        emailInput.value = "";
-      });
-    }
-
-    // Contact form
+    // Contact form — delivers directly to Angie's email via FormSubmit without exposing personal info on the site
     const connectForm = document.getElementById("connectForm");
     if (connectForm) {
-      connectForm.addEventListener("submit", (e) => {
+      connectForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const name = (document.getElementById("contactName").value || "").trim();
         const email = (document.getElementById("contactEmail").value || "").trim();
+        const topic = (document.getElementById("contactTopic").value || "").trim();
         const msg = (document.getElementById("contactMessage").value || "").trim();
         const feedback = document.getElementById("connectFeedback");
+        const submitBtn = connectForm.querySelector('button[type="submit"]');
 
         if (!name || !email || !email.includes("@") || !msg) {
           feedback.style.color = "#A33B4A";
@@ -1267,9 +1140,48 @@
           return;
         }
 
-        feedback.style.color = "var(--accent-teal)";
-        feedback.textContent = `Thank you, ${name}. Your note has been received—Angie will follow up personally.`;
-        connectForm.reset();
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Sending...";
+        }
+        feedback.style.color = "var(--ink-muted)";
+        feedback.textContent = "Sending your note...";
+
+        try {
+          const response = await fetch("https://formsubmit.co/ajax/angielatif@gmail.com", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
+            body: JSON.stringify({
+              name,
+              email,
+              topic,
+              message: msg,
+              _subject: `Angielatif.com Note: ${topic}`,
+              _replyto: email,
+              _template: "table"
+            })
+          });
+
+          if (!response.ok) {
+            throw new Error("Delivery failed");
+          }
+
+          feedback.style.color = "var(--accent-teal)";
+          feedback.textContent = `Thank you, ${name}. Your note has been sent—Angie will follow up personally.`;
+          connectForm.reset();
+        } catch (err) {
+          feedback.style.color = "#A33B4A";
+          feedback.textContent =
+            "Something went wrong sending your note. Please try again in a moment.";
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Send message";
+          }
+        }
       });
     }
   }
@@ -1309,7 +1221,7 @@
     } else {
       setActiveNav("home");
       appRoot.innerHTML = renderHome();
-      document.title = "Angie Latif — Writing, Leadership & the Human Variable";
+      document.title = "Angie Latif — Writing, Leadership & Human Behavior";
     }
 
     bindInteractiveEvents();
