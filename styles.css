@@ -1555,6 +1555,21 @@ main {
   margin: 0;
 }
 
+.pillar-programs {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+}
+
+.pillar-programs-heading {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-teal);
+  margin: 0 0 10px;
+}
+
 .program-list {
   list-style: none;
   padding: 16px 0 0;
@@ -1563,6 +1578,12 @@ main {
   display: flex;
   flex-direction: column;
   gap: 9px;
+}
+
+.pillar-programs .program-list {
+  border-top: none;
+  padding-top: 0;
+  margin: 0;
 }
 
 .program-list li {

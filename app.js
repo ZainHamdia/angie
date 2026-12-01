@@ -215,6 +215,10 @@
               <div class="hero-art-frame">
                 <img src="assets/editorial-hero.svg" alt="Minimalist architectural and light editorial artwork in midnight indigo and soft mint" />
               </div>
+              <div class="hero-art-caption">
+                <span>“The pursuit of knowledge begins with curiosity, not certainty.”</span>
+                <span>Angielatif.com</span>
+              </div>
             </div>
           </div>
         </section>
@@ -732,7 +736,7 @@
                 </div>
               </div>
               <p style="margin: 0; font-size: 14px; line-height: 1.65; color: rgba(255,255,255,0.8);">
-                Separate from this personal writing space, <strong>2pmsuite.com</strong> houses our six areas of expertise, executive facilitation, signature programs, and digital platform.
+                <strong>2pmsuite.com</strong> houses our six areas of expertise, executive facilitation, signature programs, and digital platform.
               </p>
             </div>
           </section>
@@ -760,9 +764,12 @@
                     <span class="pillar-num">${pillar.num}</span>
                     <h3>${escapeHtml(pillar.title)}</h3>
                     <p>${escapeHtml(pillar.summary)}</p>
-                    <ul class="program-list">
-                      ${pillar.programs.map((prog) => `<li>${escapeHtml(prog)}</li>`).join("")}
-                    </ul>
+                    <div class="pillar-programs">
+                      <div class="pillar-programs-heading">Signature Programs</div>
+                      <ul class="program-list">
+                        ${pillar.programs.map((prog) => `<li>${escapeHtml(prog)}</li>`).join("")}
+                      </ul>
+                    </div>
                   </div>
                 `
                 )
@@ -770,8 +777,8 @@
             </div>
           </section>
 
-          <!-- Our Approach (All 2PM Suite™ content grouped together) -->
-          <section class="approach-strip" style="margin-bottom: 44px;">
+          <!-- Our Approach -->
+          <section class="approach-strip">
             <span class="eyebrow">
               <span class="eyebrow-dot" aria-hidden="true"></span>
               How Vision Turns Into Action
@@ -789,25 +796,6 @@
                 )
                 .join("")}
             </div>
-          </section>
-
-          <!-- Featured Partnership Callout: THRIVE3 (Placed below all 2PM Suite™ content) -->
-          <section class="thrive-feature-strip" style="margin-top: 0; margin-bottom: 84px;">
-            <div style="max-width: 62ch;">
-              <span class="eyebrow" style="margin-bottom: 6px;">
-                <span class="eyebrow-dot" aria-hidden="true"></span>
-                Featured Partnership &middot; Founding Team Pilot
-              </span>
-              <h2 style="font-family: var(--font-serif); font-size: 1.55rem; font-weight: 500; margin: 4px 0 6px; color: var(--ink-primary);">
-                THRIVE3 — Angie Latif + Brian Levenson
-              </h2>
-              <p style="margin: 0; font-size: 14.5px; color: var(--ink-body);">
-                A performance partnership for wealth management advisory teams combining practice management, team development, and Strong Skills human-performance expertise. Limited to three advisory teams.
-              </p>
-            </div>
-            <a href="#thrive3" class="btn btn-primary" data-route="thrive3">
-              View THRIVE3 Program &rarr;
-            </a>
           </section>
         </div>
       </div>
@@ -1148,7 +1136,7 @@
         feedback.textContent = "Sending your note...";
 
         try {
-          const response = await fetch("https://formsubmit.co/ajax/angielatif@gmail.com", {
+          const response = await fetch("https://formsubmit.co/ajax/angie@2pmsuite.com", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -1165,14 +1153,18 @@
             })
           });
 
-          if (!response.ok) {
-            throw new Error("Delivery failed");
+          const result = await response.json().catch(() => null);
+          const delivered = result && (result.success === true || result.success === "true");
+
+          if (!response.ok || !delivered) {
+            throw new Error((result && result.message) || "Delivery failed");
           }
 
           feedback.style.color = "var(--accent-teal)";
           feedback.textContent = `Thank you, ${name}. Your note has been sent—Angie will follow up personally.`;
           connectForm.reset();
         } catch (err) {
+          console.error("Contact form error:", err);
           feedback.style.color = "#A33B4A";
           feedback.textContent =
             "Something went wrong sending your note. Please try again in a moment.";
