@@ -329,7 +329,7 @@
                     ${escapeHtml(DATA.beyondThePage.cta)}
                     <span aria-hidden="true">&rarr;</span>
                   </a>
-                  <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" style="color: var(--accent-mint); font-size: 14px; font-weight: 600;">
+                  <a href="https://app.2pmsuite.com" target="_blank" rel="noopener noreferrer" style="color: var(--accent-mint); font-size: 14px; font-weight: 600;">
                     Visit 2pmsuite.com &#8599;
                   </a>
                 </div>
@@ -716,7 +716,7 @@
                 My executive advisory, facilitation, coaching, and team development work lives at <strong>2PM Suite™</strong>—a structured, business-focused practice built around a simple premise: ${escapeHtml(bridge.premise)}
               </p>
               <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center;">
-                <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="btn btn-mint">
+                <a href="https://app.2pmsuite.com" target="_blank" rel="noopener noreferrer" class="btn btn-mint">
                   Continue to 2PMSuite.com &#8599;
                 </a>
                 <a href="#connect" class="btn btn-secondary" data-route="connect" style="background: rgba(255,255,255,0.08); color: #FFFFFF; border-color: rgba(255,255,255,0.22);">
@@ -751,7 +751,7 @@
                 </span>
                 <h2 class="section-heading">Three pillars of Practice Excellence</h2>
               </div>
-              <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="text-link">
+              <a href="https://app.2pmsuite.com" target="_blank" rel="noopener noreferrer" class="text-link">
                 Explore full programs on 2pmsuite.com &#8599;
               </a>
             </div>
@@ -1024,7 +1024,7 @@
 
             <div class="mint-info-item">
               <h4>Executive advisory &amp; teams</h4>
-              <p>Looking for leadership alignment, team architecture, or facilitation? Visit <a href="#work-with-me" data-route="work-with-me" class="inline-editorial-link">Work With Me / 2PM Suite™</a> or head directly to <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="inline-editorial-link">2pmsuite.com &#8599;</a>.</p>
+              <p>Looking for leadership alignment, team architecture, or facilitation? Visit <a href="#work-with-me" data-route="work-with-me" class="inline-editorial-link">Work With Me / 2PM Suite™</a> or head directly to <a href="https://app.2pmsuite.com" target="_blank" rel="noopener noreferrer" class="inline-editorial-link">2pmsuite.com &#8599;</a>.</p>
             </div>
 
             <div class="mint-info-item">

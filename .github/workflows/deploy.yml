@@ -1,0 +1,77 @@
+# Publishes this site to https://2pmsuite.com on every push to `main`.
+#
+# Nothing to do by hand: push to main and wait ~1 minute.
+# Progress and errors: GitHub → this repo → "Actions" tab.
+#
+# Needs three repository secrets (Settings → Secrets and variables → Actions):
+#   DEPLOY_HOST         the server address
+#   DEPLOY_SSH_KEY      the private deploy key (it can only publish this site)
+#   DEPLOY_KNOWN_HOSTS  the server's SSH fingerprint line
+#
+# The key is locked to a deploy script on the server: it can upload the site,
+# roll back to the previous version, or show status. Nothing else.
+
+name: Deploy to 2pmsuite.com
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Check the site files
+        run: |
+          test -s index.html || { echo "::error::index.html is missing or empty"; exit 1; }
+          for f in app.js data.js styles.css; do
+            test -s "$f" || { echo "::error::$f is missing or empty"; exit 1; }
+          done
+          node --check app.js
+          node --check data.js
+
+      - name: Package the site
+        run: git archive --format=tar.gz -o "$RUNNER_TEMP/site.tar.gz" HEAD -- . ':(exclude).github'
+
+      - name: Upload to the server
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          for s in DEPLOY_HOST DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS; do
+            test -n "${!s}" || { echo "::error::Repository secret $s is not set"; exit 1; }
+          done
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o ConnectTimeout=20 \
+            "landing-deploy@$DEPLOY_HOST" "deploy $GITHUB_SHA" < "$RUNNER_TEMP/site.tar.gz"
+          rm -f ~/.ssh/deploy_key
+
+      - name: Check the live site
+        run: |
+          for i in $(seq 1 12); do
+            live=$(curl -fsS --max-time 10 "https://2pmsuite.com/release.txt?check=$GITHUB_SHA" || true)
+            if [ "$live" = "$GITHUB_SHA" ]; then
+              echo "Live on https://2pmsuite.com ($GITHUB_SHA)"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Uploaded, but https://2pmsuite.com is not serving this version (it reports: ${live:-nothing})"
+          exit 1
