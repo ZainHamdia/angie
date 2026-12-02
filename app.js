@@ -1002,40 +1002,16 @@
             <h2>Send a note</h2>
             <p class="form-subtitle">Direct, personal, and read personally. No automated sequences.</p>
 
-            <form id="connectForm" novalidate>
-              <div class="form-group">
-                <label class="form-label" for="contactName">Your name</label>
-                <input type="text" id="contactName" class="input-field" placeholder="Jordan Taylor" required />
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="contactEmail">Email address</label>
-                <input type="email" id="contactEmail" class="input-field" placeholder="jordan@organization.com" required />
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="contactTopic">What brings you here?</label>
-                <select id="contactTopic" class="input-field">
-                  <option value="A reflection on something I read">A reflection on something I read</option>
-                  <option value="Leadership or team work (2PM Suite™)">Leadership or team work (2PM Suite™)</option>
-                  <option value="Speaking, facilitation, or podcast">Speaking, facilitation, or podcast</option>
-                  <option value="Writing or editorial collaboration">Writing or editorial collaboration</option>
-                  <option value="THRIVE3 Founding Team Pilot" ${isThrivePreset ? "selected" : ""}>THRIVE3 Founding Team Pilot (Angie Latif + Brian Levenson)</option>
-                  <option value="Something else">Something else</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="contactMessage">Message</label>
-                <textarea id="contactMessage" class="input-field" placeholder="Share what’s on your mind..." required></textarea>
-              </div>
-
-              <div class="form-actions">
-                <button type="reset" class="btn btn-secondary">Clear</button>
-                <button type="submit" class="btn btn-primary">Send message</button>
-              </div>
-              <div class="form-feedback" id="connectFeedback" role="status"></div>
-            </form>
+            <div class="direct-email-box" style="margin-top: 24px; padding: 28px; border-radius: var(--radius-md); background: var(--bg-soft); border: 1px solid var(--border-light);">
+              <span class="eyebrow" style="margin-bottom: 10px;">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                Email
+              </span>
+              <p style="margin: 0 0 18px; font-family: var(--font-serif); font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.3;">
+                <a href="mailto:angie@2pmsuite.com" class="inline-editorial-link">angie@2pmsuite.com</a>
+              </p>
+              <a href="mailto:angie@2pmsuite.com" class="btn btn-primary">Email Angie &rarr;</a>
+            </div>
           </div>
 
           <aside class="mint-info-panel">
@@ -1109,73 +1085,6 @@
         window.location.hash = filter === "all" ? "#writing" : `#writing/${filter}`;
       });
     });
-
-    // Contact form — delivers directly to Angie's email via FormSubmit without exposing personal info on the site
-    const connectForm = document.getElementById("connectForm");
-    if (connectForm) {
-      connectForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const name = (document.getElementById("contactName").value || "").trim();
-        const email = (document.getElementById("contactEmail").value || "").trim();
-        const topic = (document.getElementById("contactTopic").value || "").trim();
-        const msg = (document.getElementById("contactMessage").value || "").trim();
-        const feedback = document.getElementById("connectFeedback");
-        const submitBtn = connectForm.querySelector('button[type="submit"]');
-
-        if (!name || !email || !email.includes("@") || !msg) {
-          feedback.style.color = "#A33B4A";
-          feedback.textContent = "Please fill in your name, a valid email, and a short message.";
-          return;
-        }
-
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = "Sending...";
-        }
-        feedback.style.color = "var(--ink-muted)";
-        feedback.textContent = "Sending your note...";
-
-        try {
-          const response = await fetch("https://formsubmit.co/ajax/angie@2pmsuite.com", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json"
-            },
-            body: JSON.stringify({
-              name,
-              email,
-              topic,
-              message: msg,
-              _subject: `Angielatif.com Note: ${topic}`,
-              _replyto: email,
-              _template: "table"
-            })
-          });
-
-          const result = await response.json().catch(() => null);
-          const delivered = result && (result.success === true || result.success === "true");
-
-          if (!response.ok || !delivered) {
-            throw new Error((result && result.message) || "Delivery failed");
-          }
-
-          feedback.style.color = "var(--accent-teal)";
-          feedback.textContent = `Thank you, ${name}. Your note has been sent—Angie will follow up personally.`;
-          connectForm.reset();
-        } catch (err) {
-          console.error("Contact form error:", err);
-          feedback.style.color = "#A33B4A";
-          feedback.textContent =
-            "Something went wrong sending your note. Please try again in a moment.";
-        } finally {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = "Send message";
-          }
-        }
-      });
-    }
   }
 
   function renderRoute() {
