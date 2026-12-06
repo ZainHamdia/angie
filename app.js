@@ -978,8 +978,7 @@
   // =========================================================================
   // VIEW: LET'S CONNECT
   // =========================================================================
-  function renderConnect(presetTopic = "") {
-    const isThrivePreset = presetTopic === "thrive3";
+  function renderConnect() {
     return `
       <div class="view-section">
         <section class="page-hero">
@@ -991,7 +990,7 @@
             </div>
             <h1 class="display-title">Let’s <em>Connect</em></h1>
             <p class="lead-copy" style="max-width: 58ch; margin-top: 14px;">
-              Whether an article sparked a thought, you’d like to invite me to speak or write, or you want to explore working together through <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="inline-editorial-link">2PM Suite™</a> or THRIVE3—I’d love to hear from you.
+              Whether an article sparked a thought, you’d like to invite me to speak or write, or you want to explore working together through <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="inline-editorial-link">2PM Suite™</a>—I’d love to hear from you.
             </p>
           </div>
         </section>
@@ -1007,9 +1006,21 @@
                 Email
               </span>
               <p style="margin: 0 0 18px; font-family: var(--font-serif); font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.3;">
-                <a href="mailto:angie@2pmsuite.com" class="inline-editorial-link">angie@2pmsuite.com</a>
+                <a href="mailto:angie@2pmsuite.com" class="inline-editorial-link" data-email-trigger>angie@2pmsuite.com</a>
               </p>
-              <a href="mailto:angie@2pmsuite.com" class="btn btn-primary">Email Angie &rarr;</a>
+              <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+                <a href="mailto:angie@2pmsuite.com" class="btn btn-primary" data-email-trigger>Email Angie &rarr;</a>
+                <button type="button" class="btn btn-secondary" data-copy-email="angie@2pmsuite.com">Copy email</button>
+              </div>
+              <p style="margin: 16px 0 0; font-size: 13.5px; color: var(--ink-muted);">
+                Or compose in
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=angie@2pmsuite.com" target="_blank" rel="noopener noreferrer" class="inline-editorial-link">Gmail</a>
+                &middot;
+                <a href="https://outlook.live.com/mail/0/deeplink/compose?to=angie@2pmsuite.com" target="_blank" rel="noopener noreferrer" class="inline-editorial-link">Outlook</a>
+              </p>
+              <p id="emailFallbackNote" aria-live="polite" style="display: none; margin: 12px 0 0; font-size: 13.5px; color: var(--ink-secondary);">
+                No default mail app opened? Use <strong>Gmail</strong>, <strong>Outlook</strong>, or <strong>Copy email</strong> above.
+              </p>
             </div>
           </div>
 
@@ -1029,11 +1040,6 @@
             <div class="mint-info-item">
               <h4>Speaking &amp; writing</h4>
               <p>Available for keynotes, fireside conversations, executive roundtables, and guest editorial contributions.</p>
-            </div>
-
-            <div class="mint-info-item">
-              <h4>THRIVE3 Founding Team Pilot</h4>
-              <p>Interested in our 90-day performance partnership for wealth management advisory teams with Brian Levenson? Explore <a href="#thrive3" data-route="thrive3" class="inline-editorial-link">THRIVE3</a> or send a note here.</p>
             </div>
           </aside>
         </section>
@@ -1084,6 +1090,65 @@
         window.location.hash = filter === "all" ? "#writing" : `#writing/${filter}`;
       });
     });
+
+    // Copy email button on Let's Connect view
+    appRoot.querySelectorAll("[data-copy-email]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const email = btn.getAttribute("data-copy-email");
+        if (!email) return;
+        const originalText = btn.textContent;
+        let copied = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(email);
+            copied = true;
+          }
+        } catch {
+          // Fallback below
+        }
+        if (!copied) {
+          const tempInput = document.createElement("textarea");
+          tempInput.value = email;
+          tempInput.setAttribute("readonly", "");
+          tempInput.style.position = "fixed";
+          tempInput.style.opacity = "0";
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            copied = document.execCommand("copy");
+          } catch {
+            copied = false;
+          }
+          document.body.removeChild(tempInput);
+        }
+        if (copied) {
+          btn.textContent = "Copied ✓";
+          setTimeout(() => {
+            btn.textContent = originalText;
+          }, 2200);
+        }
+      });
+    });
+
+    // Fallback hint if mailto: link doesn't trigger a local mail client
+    const fallbackNote = appRoot.querySelector("#emailFallbackNote");
+    if (fallbackNote) {
+      appRoot.querySelectorAll("[data-email-trigger]").forEach((link) => {
+        link.addEventListener("click", () => {
+          let didBlur = false;
+          const onBlur = () => {
+            didBlur = true;
+          };
+          window.addEventListener("blur", onBlur, { once: true });
+          setTimeout(() => {
+            window.removeEventListener("blur", onBlur);
+            if (!didBlur && document.visibilityState === "visible") {
+              fallbackNote.style.display = "block";
+            }
+          }, 600);
+        });
+      });
+    }
   }
 
   function renderRoute() {
@@ -1106,10 +1171,10 @@
       appRoot.innerHTML = renderArticle(param);
       const art = DATA.articles.find((a) => a.slug === param);
       document.title = art ? `${art.title} — Angie Latif` : "Article — Angie Latif";
-    } else if (route === "thrive3") {
-      setActiveNav("thrive3");
-      appRoot.innerHTML = renderThrive3();
-      document.title = "THRIVE3 — Angie Latif + Brian Levenson";
+    // } else if (route === "thrive3") {
+    //   setActiveNav("thrive3");
+    //   appRoot.innerHTML = renderThrive3();
+    //   document.title = "THRIVE3 — Angie Latif + Brian Levenson";
     } else if (route === "work-with-me") {
       setActiveNav("work-with-me");
       appRoot.innerHTML = renderWorkWithMe();
