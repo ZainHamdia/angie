@@ -564,11 +564,6 @@ main {
   color: var(--ink-primary);
 }
 
-.hero-art-caption span:last-child {
-  flex-shrink: 0;
-  letter-spacing: 0.03em;
-}
-
 /* ==========================================================================
    HOME — Featured Writing Section
    ========================================================================== */
@@ -977,6 +972,13 @@ main {
   display: flex;
   align-items: center;
   gap: 14px;
+  text-decoration: none;
+  color: inherit;
+  transition: opacity var(--transition);
+}
+
+a.beyond-logo-row:hover {
+  opacity: 0.88;
 }
 
 .beyond-logo-wrap {
@@ -1133,6 +1135,16 @@ main {
 .inline-editorial-link:hover {
   color: var(--ink-primary);
   background: var(--bg-mint-wash);
+}
+
+.inline-editorial-link--light {
+  color: var(--accent-mint);
+  text-decoration-color: rgba(151, 227, 215, 0.55);
+}
+
+.inline-editorial-link--light:hover {
+  color: #ffffff;
+  background: rgba(151, 227, 215, 0.16);
 }
 
 .about-sidebar {

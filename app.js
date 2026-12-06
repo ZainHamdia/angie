@@ -207,7 +207,7 @@
                 </a>
               </div>
               <div class="hero-signature">
-                <span><strong>Angie Latif</strong> &middot; Writer, Advisor &amp; Founder of <a href="#work-with-me" data-route="work-with-me" class="inline-editorial-link">2PM Suite™</a></span>
+                <span><strong>Angie Latif</strong> &middot; Writer, Advisor &amp; Founder of <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="inline-editorial-link">2PM Suite™</a></span>
               </div>
             </div>
 
@@ -217,7 +217,6 @@
               </div>
               <div class="hero-art-caption">
                 <span>“The pursuit of knowledge begins with curiosity, not certainty.”</span>
-                <span>Angielatif.com</span>
               </div>
             </div>
           </div>
@@ -323,20 +322,20 @@
                   ${escapeHtml(DATA.beyondThePage.eyebrow)}
                 </div>
                 <h2 class="beyond-heading">Where ideas meet leadership and practice.</h2>
-                <p class="beyond-copy">${escapeHtml(DATA.beyondThePage.copy)}</p>
+                <p class="beyond-copy">${escapeHtml(DATA.beyondThePage.copy).replace("2PM Suite™", '<a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="inline-editorial-link inline-editorial-link--light">2PM Suite™</a>')}</p>
                 <div class="beyond-actions">
-                  <a href="#work-with-me" class="btn btn-mint" data-route="work-with-me">
+                  <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="btn btn-mint">
                     ${escapeHtml(DATA.beyondThePage.cta)}
-                    <span aria-hidden="true">&rarr;</span>
+                    <span aria-hidden="true">&#8599;</span>
                   </a>
-                  <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" style="color: var(--accent-mint); font-size: 14px; font-weight: 600;">
-                    Visit 2pmsuite.com &#8599;
+                  <a href="#work-with-me" data-route="work-with-me" style="color: var(--accent-mint); font-size: 14px; font-weight: 600;">
+                    Work With Me &rarr;
                   </a>
                 </div>
               </div>
 
               <div class="beyond-side-card">
-                <div class="beyond-logo-row">
+                <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="beyond-logo-row">
                   <div class="beyond-logo-wrap">
                     <img src="assets/2pm-logo.png" alt="2PM Suite™ logo" />
                   </div>
@@ -344,7 +343,7 @@
                     <div class="beyond-brand-title">2PM Suite™</div>
                     <div class="beyond-brand-sub">Practice Excellence</div>
                   </div>
-                </div>
+                </a>
                 <div class="beyond-pillars-list">
                   <div class="beyond-pillar-item">
                     <span class="beyond-pillar-dot" aria-hidden="true"></span>
@@ -375,7 +374,7 @@
       .map((p) => {
         const safe = escapeHtml(p).replace(
           "{{2PM_LINK}}",
-          `<a href="#work-with-me" data-route="work-with-me" class="inline-editorial-link">2PM Suite™</a>`
+          `<a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="inline-editorial-link">2PM Suite™</a>`
         );
         return `<p>${safe}</p>`;
       })
@@ -407,7 +406,7 @@
               <a href="#writing" class="btn btn-primary" data-route="writing">
                 Explore the Writing &rarr;
               </a>
-              <a href="#work-with-me" class="btn btn-secondary" data-route="work-with-me">
+              <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
                 Explore 2PM Suite™ &#8599;
               </a>
               <a href="#connect" class="text-link" data-route="connect" style="margin-left: 8px;">
@@ -421,7 +420,6 @@
               <img src="assets/angie-latif.jpg" alt="Portrait of Angie Latif" />
               <div class="about-art-note">
                 <span>Angie Latif</span>
-                <span style="color: var(--accent-teal); font-weight: 600;">Angielatif.com</span>
               </div>
             </div>
 
@@ -436,8 +434,8 @@
                 <p>Writing that examines human nature, our decisions, and the seemingly ordinary moments that reveal something extraordinary about us.</p>
               </div>
               <div class="mint-info-item">
-                <h4>Founder of 2PM Suite™</h4>
-                <p>Focused on leadership, team, and business performance. Visit <a href="#work-with-me" data-route="work-with-me" class="inline-editorial-link">Work With Me / 2PM Suite™</a>.</p>
+                <h4>Founder of <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="inline-editorial-link">2PM Suite™</a></h4>
+                <p>Focused on leadership, team, and business performance. Visit <a href="#work-with-me" data-route="work-with-me" class="inline-editorial-link">Work With Me</a> or <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="inline-editorial-link">2PM Suite™ &#8599;</a>.</p>
               </div>
             </div>
           </aside>
@@ -664,11 +662,11 @@
               <div style="max-width: 46ch;">
                 <div class="eyebrow" style="margin-bottom: 6px;">Beyond the Page</div>
                 <p style="margin: 0; font-size: 14.5px; color: var(--ink-body);">
-                  Angie Latif is also the founder of <strong>2PM Suite™</strong>—a company focused on leadership, team, and business performance.
+                  Angie Latif is also the founder of <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="inline-editorial-link"><strong>2PM Suite™</strong></a>—a company focused on leadership, team, and business performance.
                 </p>
               </div>
-              <a href="#work-with-me" class="btn btn-secondary" data-route="work-with-me">
-                Explore 2PM Suite™ &rarr;
+              <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                Explore 2PM Suite™ &#8599;
               </a>
             </div>
 
@@ -701,7 +699,7 @@
               <span>/</span>
               <span>Work With Me</span>
               <span>/</span>
-              <span>2PM Suite™</span>
+              <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer">2PM Suite™ &#8599;</a>
             </div>
           </div>
 
@@ -713,7 +711,7 @@
               </span>
               <h1>Leadership, teams, and strategy—aligned for lasting results.</h1>
               <p>
-                My executive advisory, facilitation, coaching, and team development work lives at <strong>2PM Suite™</strong>—a structured, business-focused practice built around a simple premise: ${escapeHtml(bridge.premise)}
+                My executive advisory, facilitation, coaching, and team development work lives at <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="inline-editorial-link inline-editorial-link--light"><strong>2PM Suite™</strong></a>—a structured, business-focused practice built around a simple premise: ${escapeHtml(bridge.premise)}
               </p>
               <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center;">
                 <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="btn btn-mint">
@@ -726,7 +724,7 @@
             </div>
 
             <div class="beyond-side-card" style="text-align: left;">
-              <div class="beyond-logo-row">
+              <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="beyond-logo-row">
                 <div class="beyond-logo-wrap" style="width: 56px; height: 56px;">
                   <img src="assets/2pm-logo.png" alt="2PM Suite™ logo" />
                 </div>
@@ -734,9 +732,9 @@
                   <div class="beyond-brand-title" style="font-size: 18px;">2PM Suite™</div>
                   <div class="beyond-brand-sub">${escapeHtml(bridge.slogan)}</div>
                 </div>
-              </div>
+              </a>
               <p style="margin: 0; font-size: 14px; line-height: 1.65; color: rgba(255,255,255,0.8);">
-                <strong>2pmsuite.com</strong> houses our six areas of expertise, executive facilitation, signature programs, and digital platform.
+                <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="inline-editorial-link inline-editorial-link--light"><strong>2pmsuite.com</strong></a> houses our six areas of expertise, executive facilitation, signature programs, and digital platform.
               </p>
             </div>
           </section>
@@ -945,7 +943,7 @@
                       <img src="${person.photo}" alt="${escapeHtml(person.name)}" class="partner-photo" />
                       <div>
                         <h3 class="partner-name">${escapeHtml(person.name)}</h3>
-                        <div class="partner-role">${escapeHtml(person.role)}</div>
+                        <div class="partner-role">${escapeHtml(person.role).replace("2PM Suite™", '<a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="inline-editorial-link">2PM Suite™</a>')}</div>
                       </div>
                     </div>
                     <p class="partner-bio">${escapeHtml(person.bio)}</p>
@@ -992,7 +990,7 @@
             </div>
             <h1 class="display-title">Let’s <em>Connect</em></h1>
             <p class="lead-copy" style="max-width: 58ch; margin-top: 14px;">
-              Whether an article sparked a thought, you’d like to invite me to speak or write, or you want to explore working together through 2PM Suite™ or THRIVE3—I’d love to hear from you.
+              Whether an article sparked a thought, you’d like to invite me to speak or write, or you want to explore working together through <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="inline-editorial-link">2PM Suite™</a> or THRIVE3—I’d love to hear from you.
             </p>
           </div>
         </section>
@@ -1024,7 +1022,7 @@
 
             <div class="mint-info-item">
               <h4>Executive advisory &amp; teams</h4>
-              <p>Looking for leadership alignment, team architecture, or facilitation? Visit <a href="#work-with-me" data-route="work-with-me" class="inline-editorial-link">Work With Me / 2PM Suite™</a> or head directly to <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="inline-editorial-link">2pmsuite.com &#8599;</a>.</p>
+              <p>Looking for leadership alignment, team architecture, or facilitation? Visit <a href="#work-with-me" data-route="work-with-me" class="inline-editorial-link">Work With Me</a> or head directly to <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="inline-editorial-link">2PM Suite™ (2pmsuite.com) &#8599;</a>.</p>
             </div>
 
             <div class="mint-info-item">
