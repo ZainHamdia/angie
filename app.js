@@ -207,7 +207,7 @@
                 </a>
               </div>
               <div class="hero-signature">
-                <span><strong>Angie Latif</strong> &middot; Writer, Advisor &amp; Founder of <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="inline-editorial-link">2PM Suite™</a></span>
+                <span><strong>Angie Latif</strong> &middot; Writer &amp; Founder of <a href="https://2pmsuite.com" target="_blank" rel="noopener noreferrer" class="inline-editorial-link">2PM Suite™</a></span>
               </div>
             </div>
 
@@ -420,6 +420,7 @@
               <img src="assets/angie-latif.jpg" alt="Portrait of Angie Latif" />
               <div class="about-art-note">
                 <span>Angie Latif</span>
+                <span style="color: var(--accent-teal); font-weight: 600;">Angielatif.com</span>
               </div>
             </div>
 
