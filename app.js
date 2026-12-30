@@ -1011,7 +1011,7 @@
 
   // Delivers the Connect form to Angie's inbox through Web3Forms.
   // The access key is public by design: it only identifies the receiving inbox.
-  const WEB3FORMS_ACCESS_KEY = "WEB3FORMS_ACCESS_KEY_HERE";
+  const WEB3FORMS_ACCESS_KEY = "adb8a2d4-5af2-4564-83a7-71ee94081ed3";
 
   function bindConnectForm(form) {
     const feedback = form.querySelector("#connectFeedback");
