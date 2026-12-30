@@ -1009,6 +1009,79 @@
     `;
   }
 
+  // Delivers the Connect form to Angie's inbox through FormSubmit.
+  // FormSubmit only delivers after the inbox owner clicks "Activate" in the
+  // one-time email it sends on the first submission. Until then every request
+  // returns success: "false", and the reason is logged to the console below.
+  function bindConnectForm(form) {
+    const feedback = form.querySelector("#connectFeedback");
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const submitLabel = submitBtn.textContent;
+    const fieldValue = (id) => (form.querySelector(`#${id}`).value || "").trim();
+
+    const showFeedback = (color, text) => {
+      feedback.style.color = color;
+      feedback.textContent = text;
+    };
+
+    form.addEventListener("reset", () => showFeedback("", ""));
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (submitBtn.disabled) return;
+
+      const name = fieldValue("contactName");
+      const email = fieldValue("contactEmail");
+      const topic = fieldValue("contactTopic");
+      const message = fieldValue("contactMessage");
+
+      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) {
+        showFeedback("#A33B4A", "Please fill in your name, a valid email, and a short message.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+      showFeedback("var(--ink-muted)", "Sending your note...");
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
+
+      try {
+        const response = await fetch(`https://formsubmit.co/ajax/${decodeContactEmail()}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            name,
+            email,
+            topic,
+            message,
+            _subject: `Angielatif.com Note: ${topic}`,
+            _replyto: email,
+            _template: "table",
+            _honey: fieldValue("contactWebsite")
+          }),
+          signal: controller.signal
+        });
+        const result = await response.json().catch(() => null);
+
+        if (!response.ok || !result || String(result.success) !== "true") {
+          throw new Error((result && result.message) || `HTTP ${response.status}`);
+        }
+
+        form.reset();
+        showFeedback("var(--accent-teal)", `Thank you, ${name}. Your note has been sent.`);
+      } catch (err) {
+        console.error("Connect form delivery failed:", err);
+        showFeedback("#A33B4A", "Your note could not be sent. Please try again, or use the email option below.");
+      } finally {
+        clearTimeout(timer);
+        submitBtn.disabled = false;
+        submitBtn.textContent = submitLabel;
+      }
+    });
+  }
+
   function renderConnect() {
     const emailBoxBody = isEmailVerified
       ? renderRevealedEmailMarkup(decodeContactEmail())
@@ -1041,10 +1114,49 @@
             <h2>Send a note</h2>
             <p class="form-subtitle">Direct, personal, and read personally. No automated sequences.</p>
 
+            <form id="connectForm" novalidate style="margin-top: 24px;">
+              <div class="form-group">
+                <label class="form-label" for="contactName">Your name</label>
+                <input type="text" id="contactName" class="input-field" placeholder="Jordan Taylor" autocomplete="name" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contactEmail">Email address</label>
+                <input type="email" id="contactEmail" class="input-field" placeholder="jordan@organization.com" autocomplete="email" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contactTopic">What brings you here?</label>
+                <select id="contactTopic" class="input-field">
+                  <option value="A reflection on something I read">A reflection on something I read</option>
+                  <option value="Leadership or team work (2PM Suite™)">Leadership or team work (2PM Suite™)</option>
+                  <option value="Speaking, facilitation, or podcast">Speaking, facilitation, or podcast</option>
+                  <option value="Writing or editorial collaboration">Writing or editorial collaboration</option>
+                  <option value="Something else">Something else</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contactMessage">Message</label>
+                <textarea id="contactMessage" class="input-field" placeholder="Share what’s on your mind..." required></textarea>
+              </div>
+
+              <div style="position: absolute; left: -9999px;" aria-hidden="true">
+                <label for="contactWebsite">Leave this field empty</label>
+                <input type="text" id="contactWebsite" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="form-actions">
+                <button type="reset" class="btn btn-secondary">Clear</button>
+                <button type="submit" class="btn btn-primary">Send message</button>
+              </div>
+              <div class="form-feedback" id="connectFeedback" role="status" aria-live="polite"></div>
+            </form>
+
             <div class="direct-email-box" style="margin-top: 24px; padding: 28px; border-radius: var(--radius-md); background: var(--bg-soft); border: 1px solid var(--border-light);">
               <span class="eyebrow" style="margin-bottom: 10px;">
                 <span class="eyebrow-dot" aria-hidden="true"></span>
-                Email
+                Prefer email?
               </span>
               <div id="emailGate">
                 ${emailBoxBody}
@@ -1178,6 +1290,9 @@
         });
       }
     }
+
+    const connectForm = appRoot.querySelector("#connectForm");
+    if (connectForm) bindConnectForm(connectForm);
 
     const emailGate = appRoot.querySelector("#emailGate");
     if (emailGate) {
