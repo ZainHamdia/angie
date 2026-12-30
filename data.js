@@ -208,7 +208,7 @@ window.ANGIE_SITE_DATA = {
       {
         name: "Angie Latif",
         role: "Founder, 2PM Suite™ | Leadership and Organizational Performance Coach",
-        photo: "assets/angie-latif.jpg",
+        photo: "assets/angie-latif.jpg?v=c44676214c",
         bio:
           "Angie is a wealth management and business leader with more than 20 years of experience working with advisory professionals and complex organizations. Her background includes Rockefeller Capital Management and Merrill Lynch, where she has been recognized for strategic vision, cross-functional collaboration and the ability to turn priorities into action. She brings an insider’s understanding of the challenges facing advisory practices, from leadership alignment and team structure to client experience and sustainable growth. Through THRIVE3, Angie helps teams translate business strategy into clear operating practices and stronger day-to-day execution."
       }
