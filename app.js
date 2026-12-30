@@ -417,7 +417,7 @@
 
           <aside class="about-sidebar">
             <div class="about-art-card">
-              <img src="assets/angie-latif.jpg" alt="Portrait of Angie Latif" />
+              <img src="assets/angie-latif.jpg?v=c44676214c" alt="Portrait of Angie Latif" />
               <div class="about-art-note">
                 <span>Angie Latif</span>
                 <span style="color: var(--accent-teal); font-weight: 600;">Angielatif.com</span>
