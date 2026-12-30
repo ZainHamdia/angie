@@ -1009,10 +1009,10 @@
     `;
   }
 
-  // Delivers the Connect form to Angie's inbox through FormSubmit.
-  // FormSubmit only delivers after the inbox owner clicks "Activate" in the
-  // one-time email it sends on the first submission. Until then every request
-  // returns success: "false", and the reason is logged to the console below.
+  // Delivers the Connect form to Angie's inbox through Web3Forms.
+  // The access key is public by design: it only identifies the receiving inbox.
+  const WEB3FORMS_ACCESS_KEY = "WEB3FORMS_ACCESS_KEY_HERE";
+
   function bindConnectForm(form) {
     const feedback = form.querySelector("#connectFeedback");
     const submitBtn = form.querySelector('button[type="submit"]');
@@ -1048,18 +1048,19 @@
       const timer = setTimeout(() => controller.abort(), 20000);
 
       try {
-        const response = await fetch(`https://formsubmit.co/ajax/${decodeContactEmail()}`, {
+        const response = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `Angielatif.com Note: ${topic}`,
+            from_name: "Angielatif.com",
+            replyto: email,
+            botcheck: Boolean(fieldValue("contactWebsite")),
             name,
             email,
             topic,
-            message,
-            _subject: `Angielatif.com Note: ${topic}`,
-            _replyto: email,
-            _template: "table",
-            _honey: fieldValue("contactWebsite")
+            message
           }),
           signal: controller.signal
         });
